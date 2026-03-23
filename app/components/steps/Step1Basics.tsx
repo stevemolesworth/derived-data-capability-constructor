@@ -21,7 +21,7 @@ export default function Step1Basics({ capability, onUpdate }: Props) {
       {/* Auto-generated ID */}
       <div style={{
         background: 'var(--primary-light)',
-        border: '1px solid #C3D4F8',
+        border: '1px solid var(--primary-border)',
         borderRadius: 'var(--radius)',
         padding: '12px 16px',
         display: 'flex',
@@ -39,8 +39,8 @@ export default function Step1Basics({ capability, onUpdate }: Props) {
         <button
           onClick={() => navigator.clipboard?.writeText(capability.id)}
           style={{
-            background: 'white',
-            border: '1px solid #C3D4F8',
+            background: 'var(--elevated)',
+            border: '1px solid var(--primary-border)',
             borderRadius: 6,
             padding: '5px 10px',
             fontSize: 12,

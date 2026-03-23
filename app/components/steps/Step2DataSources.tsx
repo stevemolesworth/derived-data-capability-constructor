@@ -133,13 +133,14 @@ export default function Step2DataSources({ capability, onUpdate }: Props) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {sourceOptions.map(opt => {
             const selected = capability.dataSources.includes(opt.id);
+            const isEcosystem = opt.id === 'ecosystem';
             return (
               <button
                 key={opt.id}
                 onClick={() => toggleSource(opt.id)}
                 style={{
-                  background: selected ? (opt.id === 'ecosystem' ? '#F5F3FF' : 'var(--primary-light)') : 'var(--surface)',
-                  border: `2px solid ${selected ? (opt.id === 'ecosystem' ? '#7C3AED' : 'var(--primary)') : 'var(--border)'}`,
+                  background: selected ? (isEcosystem ? 'var(--ai-light)' : 'var(--primary-light)') : 'var(--surface)',
+                  border: `2px solid ${selected ? (isEcosystem ? 'var(--ai-accent)' : 'var(--primary)') : 'var(--border)'}`,
                   borderRadius: 'var(--radius)',
                   padding: '14px 16px',
                   cursor: 'pointer',
@@ -152,8 +153,8 @@ export default function Step2DataSources({ capability, onUpdate }: Props) {
               >
                 <div style={{
                   width: 20, height: 20, borderRadius: 4,
-                  border: `2px solid ${selected ? (opt.id === 'ecosystem' ? '#7C3AED' : 'var(--primary)') : 'var(--border)'}`,
-                  background: selected ? (opt.id === 'ecosystem' ? '#7C3AED' : 'var(--primary)') : 'white',
+                  border: `2px solid ${selected ? (isEcosystem ? 'var(--ai-accent)' : 'var(--primary)') : 'var(--border)'}`,
+                  background: selected ? (isEcosystem ? 'var(--ai-accent)' : 'var(--primary)') : 'var(--elevated)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0, marginTop: 2,
                   transition: 'all 0.15s',
@@ -165,7 +166,7 @@ export default function Step2DataSources({ capability, onUpdate }: Props) {
                     <span style={{ fontSize: 18 }}>{opt.icon}</span>
                     <span style={{
                       fontSize: 14, fontWeight: 600,
-                      color: selected ? (opt.id === 'ecosystem' ? '#7C3AED' : 'var(--primary)') : 'var(--text)',
+                      color: selected ? (isEcosystem ? 'var(--ai-accent)' : 'var(--primary)') : 'var(--text)',
                     }}>{opt.label}</span>
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 2 }}>{opt.description}</div>
@@ -180,18 +181,18 @@ export default function Step2DataSources({ capability, onUpdate }: Props) {
       {/* Ecosystem note */}
       {ecosystemSelected && (
         <div className="animate-fade-in" style={{
-          background: '#F5F3FF',
-          border: '1px solid #DDD6FE',
+          background: 'var(--ai-light)',
+          border: '1px solid var(--ai-border)',
           borderRadius: 'var(--radius)',
           padding: '12px 16px',
           fontSize: 12,
-          color: '#5B21B6',
+          color: 'var(--ai-accent)',
         }}>
           <div style={{ fontWeight: 600, marginBottom: 4 }}>✦ Ecosystem data selected — peer comparison enabled</div>
-          <p style={{ color: '#7C3AED', lineHeight: 1.5 }}>
+          <p style={{ color: 'var(--ai-accent)', lineHeight: 1.5 }}>
             This will allow the capability to benchmark your client's position against anonymised, aggregated data from similar organisations in the Diligent ecosystem. Peer comparison can be toggled on/off in the widget configuration step.
           </p>
-          <p style={{ color: '#8A9AB0', marginTop: 6, fontSize: 11 }}>
+          <p style={{ color: 'var(--text-subtle)', marginTop: 6, fontSize: 11 }}>
             Note: "Diligent Ecosystem" is a working title — a more client-friendly term is under consideration.
           </p>
         </div>

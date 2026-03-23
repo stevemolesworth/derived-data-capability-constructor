@@ -30,13 +30,10 @@ export default function Home() {
   const [currentCapability, setCurrentCapability] = useState<Capability | null>(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [sessionId, setSessionId] = useState('');
-  // Prevent pushState during popstate handling
   const isPopState = useRef(false);
 
-  // On mount: read URL and restore state, generate session ID
   useEffect(() => {
     setSessionId(`sess-${Math.random().toString(36).substring(2, 10)}`);
-
     const { capId, step } = parseUrl();
     if (capId) {
       const cap = MOCK_CAPABILITIES.find(c => c.id === capId);
@@ -48,12 +45,8 @@ export default function Home() {
     }
   }, []);
 
-  // Sync URL whenever view/capability/step changes
   useEffect(() => {
-    if (isPopState.current) {
-      isPopState.current = false;
-      return;
-    }
+    if (isPopState.current) { isPopState.current = false; return; }
     const url = buildUrl(view, currentCapability?.id, currentStep);
     const current = window.location.pathname + window.location.search;
     if (url !== current) {
@@ -61,52 +54,32 @@ export default function Home() {
     }
   }, [view, currentCapability?.id, currentStep]);
 
-  // Handle browser back/forward
   useEffect(() => {
     const onPopState = (e: PopStateEvent) => {
       isPopState.current = true;
       const state = e.state as { view?: AppView; capId?: string; step?: number } | null;
-
       if (!state || state.view === 'dashboard') {
-        setView('dashboard');
-        setCurrentCapability(null);
-        setCurrentStep(1);
-        return;
+        setView('dashboard'); setCurrentCapability(null); setCurrentStep(1); return;
       }
-
-      // Re-read from URL as fallback
       const { capId, step } = parseUrl();
       const id = state.capId ?? capId;
       const targetStep = state.step ?? step;
-
       if (id) {
         setCapabilities(prev => {
           const cap = prev.find(c => c.id === id);
-          if (cap) {
-            setCurrentCapability({ ...cap });
-            setCurrentStep(targetStep);
-            setView('wizard');
-          } else {
-            setView('dashboard');
-            setCurrentCapability(null);
-          }
+          if (cap) { setCurrentCapability({ ...cap }); setCurrentStep(targetStep); setView('wizard'); }
+          else { setView('dashboard'); setCurrentCapability(null); }
           return prev;
         });
-      } else {
-        setView('dashboard');
-        setCurrentCapability(null);
-      }
+      } else { setView('dashboard'); setCurrentCapability(null); }
     };
-
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const handleCreateNew = useCallback(() => {
     const newCap = createNewCapability();
-    setCurrentCapability(newCap);
-    setCurrentStep(1);
-    setView('wizard');
+    setCurrentCapability(newCap); setCurrentStep(1); setView('wizard');
   }, []);
 
   const handleEdit = useCallback((id: string) => {
@@ -120,17 +93,13 @@ export default function Home() {
       if (cap.promptApproved && step >= 3) step = 4;
       if (cap.testRunComplete && step >= 4) step = 5;
       if (cap.status === 'published') step = 6;
-      setCurrentStep(step);
-      setView('wizard');
+      setCurrentStep(step); setView('wizard');
       return prev;
     });
   }, []);
 
   const handleUpdate = useCallback((updates: Partial<Capability>) => {
-    setCurrentCapability(prev => {
-      if (!prev) return prev;
-      return { ...prev, ...updates, updatedAt: new Date().toISOString() };
-    });
+    setCurrentCapability(prev => prev ? { ...prev, ...updates, updatedAt: new Date().toISOString() } : prev);
   }, []);
 
   const handleSaveDraft = useCallback(() => {
@@ -158,91 +127,73 @@ export default function Home() {
   }, []);
 
   const handleCancel = useCallback(() => {
-    handleSaveDraft();
-    setView('dashboard');
-    setCurrentCapability(null);
+    handleSaveDraft(); setView('dashboard'); setCurrentCapability(null);
   }, [handleSaveDraft]);
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
+      {/* 3px brand bar */}
+      <div style={{ height: 3, background: '#e5252e', position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200 }} />
+
       {/* App header */}
       <header style={{
         background: 'var(--surface)',
         borderBottom: '1px solid var(--border)',
         padding: '0 32px',
-        height: 60,
+        height: 56,
+        marginTop: 3,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         position: 'sticky',
-        top: 0,
+        top: 3,
         zIndex: 100,
+        boxShadow: 'var(--shadow-sm)',
       }}>
         <button
           onClick={handleCancel}
-          style={{
-            display: 'flex', alignItems: 'center', gap: 12,
-            background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-          }}
+          style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
         >
           <div style={{
-            width: 34, height: 34,
-            background: 'linear-gradient(135deg, #1E50C8, #2D5BE3)',
-            borderRadius: 9,
+            width: 30, height: 30, borderRadius: 7,
+            background: '#e5252e',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: 'white', fontWeight: 800, fontSize: 15, letterSpacing: '-0.5px',
+            color: 'white', fontWeight: 700, fontSize: 14,
           }}>
             D
           </div>
           <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', lineHeight: 1.2 }}>
-              DDCC
-            </div>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.2 }}>
-              Derived Data Capability Constructor
-            </div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', lineHeight: 1.2 }}>DDCC</div>
+            <div style={{ fontSize: 11, color: 'var(--text-subtle)', lineHeight: 1.2 }}>Derived Data Capability Constructor</div>
           </div>
           <div style={{
             marginLeft: 4,
-            background: '#F5F3FF',
-            border: '1px solid #DDD6FE',
-            color: '#7C3AED',
-            fontSize: 10,
-            fontWeight: 600,
-            padding: '2px 7px',
-            borderRadius: 99,
+            background: 'var(--ai-light)',
+            border: '1px solid var(--ai-border)',
+            color: 'var(--ai-accent)',
+            fontSize: 10, fontWeight: 600,
+            padding: '2px 7px', borderRadius: 99,
           }}>
-            v0.1 prototype
+            v0.1
           </div>
         </button>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-subtle)', fontFamily: 'monospace' }}>
-            {sessionId}
-          </span>
+          <span style={{ fontSize: 11, color: 'var(--text-subtle)', fontFamily: 'monospace' }}>{sessionId}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{
               width: 28, height: 28, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #1E50C8, #7C3AED)',
+              background: '#e5252e',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               color: 'white', fontSize: 11, fontWeight: 700,
-            }}>
-              D
-            </div>
-            <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>
-              Diligent Team
-            </span>
+            }}>D</div>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>Diligent Team</span>
           </div>
         </div>
       </header>
 
-      {/* Main content */}
       {view === 'dashboard' ? (
-        <Dashboard
-          capabilities={capabilities}
-          onCreateNew={handleCreateNew}
-          onEdit={handleEdit}
-        />
+        <Dashboard capabilities={capabilities} onCreateNew={handleCreateNew} onEdit={handleEdit} />
       ) : currentCapability ? (
         <Wizard
           capability={currentCapability}

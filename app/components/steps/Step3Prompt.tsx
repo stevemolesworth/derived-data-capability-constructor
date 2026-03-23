@@ -140,7 +140,7 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
           {/* Tips */}
           <div style={{
             background: 'var(--primary-light)',
-            border: '1px solid #C3D4F8',
+            border: '1px solid var(--primary-border)',
             borderRadius: 'var(--radius)',
             padding: '12px 14px',
           }}>
@@ -162,10 +162,10 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
             disabled={!capability.draftPrompt.trim() || refineState === 'refining'}
             style={{
               background: refineState === 'refining'
-                ? '#C4B5FD'
+                ? 'var(--border)'
                 : !capability.draftPrompt.trim()
-                ? '#E2E8F0'
-                : 'linear-gradient(135deg, #7C3AED, #6D28D9)',
+                ? 'var(--elevated)'
+                : 'linear-gradient(135deg, var(--ai-accent), #5a89c0)',
               color: !capability.draftPrompt.trim() ? 'var(--text-subtle)' : 'white',
               border: 'none',
               borderRadius: 'var(--radius)',
@@ -179,7 +179,7 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
               gap: 8,
               transition: 'all 0.15s',
               boxShadow: capability.draftPrompt.trim() && refineState !== 'refining'
-                ? '0 4px 14px rgba(124, 58, 237, 0.35)'
+                ? '0 4px 14px rgba(125, 163, 212, 0.35)'
                 : 'none',
             }}
           >
@@ -205,8 +205,8 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
                   AI-refined prompt
                 </label>
                 <span style={{
-                  background: '#F5F3FF', color: '#7C3AED',
-                  border: '1px solid #DDD6FE',
+                  background: 'var(--ai-light)', color: 'var(--ai-accent)',
+                  border: '1px solid var(--ai-border)',
                   fontSize: 10, fontWeight: 600,
                   padding: '2px 8px', borderRadius: 99,
                 }}>
@@ -238,8 +238,8 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
                   fontFamily: '"SF Mono", "Fira Code", monospace',
                   fontSize: 11,
                   lineHeight: 1.7,
-                  background: refineState === 'refining' ? '#FAFBFF' : isEditing ? 'white' : '#F8FAFF',
-                  border: `1.5px solid ${capability.promptApproved ? '#16A34A' : refineState === 'done' ? '#7C3AED' : 'var(--border)'}`,
+                  background: 'var(--elevated)',
+                  border: `1.5px solid ${capability.promptApproved ? 'var(--success)' : refineState === 'done' ? 'var(--ai-accent)' : 'var(--border)'}`,
                   color: 'var(--text)',
                   resize: 'vertical',
                 }}
@@ -248,7 +248,7 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
                 <div style={{
                   position: 'absolute', bottom: 12, right: 12,
                   width: 8, height: 18,
-                  background: '#7C3AED',
+                  background: 'var(--ai-accent)',
                   borderRadius: 2,
                   animation: 'pulse-soft 0.6s infinite',
                 }} />
@@ -261,7 +261,7 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
                   <div style={{
                     flex: 1,
                     background: 'var(--success-light)',
-                    border: '1px solid #86EFAC',
+                    border: '1px solid var(--success-border)',
                     borderRadius: 'var(--radius)',
                     padding: '10px 16px',
                     display: 'flex',

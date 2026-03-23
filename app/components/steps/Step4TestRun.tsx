@@ -58,9 +58,9 @@ const MOCK_ACTIONS = [
 ];
 
 const levelColors = {
-  high: { bg: '#FEF2F2', border: '#FCA5A5', text: '#991B1B', dot: '#DC2626', badge: '#FEE2E2' },
-  medium: { bg: '#FFFBEB', border: '#FCD34D', text: '#92400E', dot: '#D97706', badge: '#FEF3C7' },
-  low: { bg: '#EFF6FF', border: '#93C5FD', text: '#1D4ED8', dot: '#2563EB', badge: '#DBEAFE' },
+  high: { bg: 'var(--danger-light)', border: 'var(--danger-border)', text: 'var(--danger)', dot: 'var(--danger)', badge: 'var(--danger-light)' },
+  medium: { bg: 'var(--warning-light)', border: 'var(--warning-border)', text: 'var(--warning)', dot: 'var(--warning)', badge: 'var(--warning-light)' },
+  low: { bg: 'var(--ai-light)', border: 'var(--ai-border)', text: 'var(--ai-accent)', dot: 'var(--ai-accent)', badge: 'var(--ai-light)' },
 };
 
 export default function Step4TestRun({ capability, onUpdate }: Props) {
@@ -99,9 +99,9 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
 
       {!capability.promptApproved && (
         <div style={{
-          background: '#FFFBEB', border: '1px solid #FCD34D',
+          background: 'var(--warning-light)', border: '1px solid var(--warning-border)',
           borderRadius: 'var(--radius)', padding: '12px 16px',
-          fontSize: 13, color: '#92400E',
+          fontSize: 13, color: 'var(--warning)',
           display: 'flex', gap: 8, alignItems: 'center',
         }}>
           <span>⚠️</span>
@@ -137,7 +137,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
             onClick={handleRunTest}
             disabled={!capability.promptApproved}
             style={{
-              background: capability.promptApproved ? 'var(--primary)' : '#E2E8F0',
+              background: capability.promptApproved ? 'var(--primary)' : 'var(--elevated)',
               color: capability.promptApproved ? 'white' : 'var(--text-subtle)',
               border: 'none',
               borderRadius: 'var(--radius)',
@@ -169,10 +169,10 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
           </div>
           <div style={{ width: '100%', maxWidth: 360 }}>
             <div style={{
-              background: '#E2E8F0', borderRadius: 99, height: 8, overflow: 'hidden',
+              background: 'var(--elevated)', borderRadius: 99, height: 8, overflow: 'hidden',
             }}>
               <div style={{
-                background: 'linear-gradient(90deg, var(--primary), #7C3AED)',
+                background: 'linear-gradient(90deg, var(--primary), var(--ai-accent))',
                 height: '100%',
                 width: `${Math.min(progress, 100)}%`,
                 borderRadius: 99,
@@ -196,7 +196,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
             overflow: 'hidden',
           }}>
             <div style={{
-              background: 'linear-gradient(135deg, #1E50C8, #2D5BE3)',
+              background: 'var(--primary)',
               padding: '14px 18px',
               display: 'flex',
               alignItems: 'center',
@@ -209,7 +209,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                 <div style={{ textAlign: 'center' }}>
                   <div style={{
-                    fontSize: 48, fontWeight: 800, color: '#16A34A',
+                    fontSize: 48, fontWeight: 800, color: 'var(--success)',
                     lineHeight: 1, fontVariantNumeric: 'tabular-nums',
                   }}>74</div>
                   <div style={{ fontSize: 11, color: 'var(--text-subtle)' }}>out of 100</div>
@@ -217,13 +217,13 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                     <span style={{
-                      background: '#DCFCE7', color: '#16A34A',
+                      background: 'var(--success-light)', color: 'var(--success)',
                       fontSize: 11, fontWeight: 600,
                       padding: '2px 8px', borderRadius: 99,
                     }}>↑ +5 this quarter</span>
                     {capability.dataSources.includes('ecosystem') && (
                       <span style={{
-                        background: '#EFF6FF', color: '#1D4ED8',
+                        background: 'var(--ai-light)', color: 'var(--ai-accent)',
                         fontSize: 11, fontWeight: 600,
                         padding: '2px 8px', borderRadius: 99,
                       }}>68th percentile of peers</span>
@@ -245,7 +245,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
             overflow: 'hidden',
           }}>
             <div style={{
-              background: 'linear-gradient(135deg, #D97706, #F59E0B)',
+              background: 'var(--warning)',
               padding: '14px 18px',
               display: 'flex',
               alignItems: 'center',
@@ -287,7 +287,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
                         {action.regulatory && (
                           <span style={{
                             fontSize: 10, fontWeight: 600,
-                            background: '#FEE2E2', color: '#991B1B',
+                            background: 'var(--danger-light)', color: 'var(--danger)',
                             padding: '1px 6px', borderRadius: 4,
                           }}>Regulatory</span>
                         )}
@@ -312,7 +312,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
                         </div>
                         <button style={{
                           marginTop: 10, fontSize: 11, fontWeight: 600,
-                          background: '#7C3AED', color: 'white', border: 'none',
+                          background: 'var(--ai-accent)', color: 'white', border: 'none',
                           borderRadius: 6, padding: '5px 12px', cursor: 'pointer',
                           display: 'inline-flex', alignItems: 'center', gap: 5,
                         }}>
@@ -356,7 +356,7 @@ export default function Step4TestRun({ capability, onUpdate }: Props) {
                 ← Refine
               </button>
               <div style={{
-                background: 'var(--success-light)', border: '1px solid #86EFAC',
+                background: 'var(--success-light)', border: '1px solid var(--success-border)',
                 borderRadius: 'var(--radius)', padding: '8px 16px',
                 fontSize: 13, fontWeight: 600, color: 'var(--success)',
                 display: 'flex', alignItems: 'center', gap: 6,

@@ -16,7 +16,7 @@ function ToggleSwitch({ checked, onChange, label }: { checked: boolean; onChange
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => onChange(!checked)}>
       <div style={{
         width: 40, height: 22, borderRadius: 99,
-        background: checked ? 'var(--primary)' : '#D1DCE8',
+        background: checked ? 'var(--primary)' : 'var(--border)',
         position: 'relative', transition: 'background 0.2s', flexShrink: 0,
       }}>
         <div style={{
@@ -60,7 +60,7 @@ function RadioGroup<T extends string>({
           <div style={{
             width: 16, height: 16, borderRadius: '50%',
             border: `2px solid ${value === opt.id ? 'var(--primary)' : 'var(--border)'}`,
-            background: value === opt.id ? 'var(--primary)' : 'white',
+            background: value === opt.id ? 'var(--primary)' : 'var(--elevated)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
           }}>
@@ -239,7 +239,7 @@ export default function Step5WidgetConfig({ capability, onUpdate }: Props) {
             }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>Live preview</span>
               <span style={{
-                background: '#DCFCE7', color: '#16A34A',
+                background: 'var(--success-light)', color: 'var(--success)',
                 fontSize: 10, fontWeight: 600,
                 padding: '2px 8px', borderRadius: 99,
               }}>Updates in real time</span>

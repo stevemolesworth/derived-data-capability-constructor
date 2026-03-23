@@ -18,12 +18,12 @@ function formatTimestamp(iso: string): string {
 }
 
 const LLM_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  'claude-opus-4-6':    { bg: '#F5F3FF', text: '#6D28D9', border: '#DDD6FE' },
-  'claude-sonnet-4-6':  { bg: '#EFF6FF', text: '#1D4ED8', border: '#BFDBFE' },
+  'claude-opus-4-6':    { bg: 'var(--ai-light)', text: 'var(--ai-accent)', border: 'var(--ai-border)' },
+  'claude-sonnet-4-6':  { bg: 'var(--primary-light)', text: 'var(--primary)', border: 'var(--primary-border)' },
 };
 
 function LLMBadge({ model }: { model: string }) {
-  const colors = LLM_COLORS[model] ?? { bg: '#F8FAFF', text: 'var(--text-muted)', border: 'var(--border)' };
+  const colors = LLM_COLORS[model] ?? { bg: 'var(--elevated)', text: 'var(--text-muted)', border: 'var(--border)' };
   return (
     <span style={{
       background: colors.bg, color: colors.text,
@@ -58,7 +58,7 @@ function AuditLog({ entries }: { entries: AuditLogEntry[] }) {
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>Audit log</span>
           <span style={{
             background: 'var(--primary-light)', color: 'var(--primary)',
-            border: '1px solid #C3D4F8',
+            border: '1px solid var(--primary-border)',
             fontSize: 10, fontWeight: 600,
             padding: '1px 7px', borderRadius: 99,
           }}>
@@ -81,7 +81,7 @@ function AuditLog({ entries }: { entries: AuditLogEntry[] }) {
             display: 'grid',
             gridTemplateColumns: '180px 1fr 160px 90px',
             gap: 12, padding: '8px 20px',
-            background: '#F8FAFF',
+            background: 'var(--elevated)',
             borderBottom: '1px solid var(--border)',
           }}>
             {['Timestamp', 'Output state', 'Model', 'Tokens'].map(h => (
@@ -118,7 +118,7 @@ function AuditLog({ entries }: { entries: AuditLogEntry[] }) {
             <button
               onClick={() => setExpanded(v => !v)}
               style={{
-                width: '100%', padding: '10px', background: '#F8FAFF',
+                width: '100%', padding: '10px', background: 'var(--elevated)',
                 border: 'none', borderTop: '1px solid var(--border)',
                 fontSize: 12, fontWeight: 600, color: 'var(--primary)',
                 cursor: 'pointer',
@@ -198,7 +198,7 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
       {isPublished && (
         <div className="animate-fade-in" style={{
           background: 'var(--success-light)',
-          border: '1px solid #86EFAC',
+          border: '1px solid var(--success-border)',
           borderRadius: 'var(--radius-lg)',
           padding: '16px 20px',
           display: 'flex',
@@ -207,15 +207,15 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
         }}>
           <div style={{
             width: 40, height: 40, borderRadius: '50%',
-            background: '#16A34A', color: 'white',
+            background: 'var(--success)', color: 'white',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 20, flexShrink: 0,
           }}>✓</div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#15803D' }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--success)' }}>
               {capability.name} is live
             </div>
-            <div style={{ fontSize: 12, color: '#16A34A' }}>
+            <div style={{ fontSize: 12, color: 'var(--success)' }}>
               ID: {capability.id} · Widget is {capability.widget.active ? 'active' : 'inactive'}
             </div>
           </div>
@@ -267,9 +267,9 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
           <div style={{ paddingTop: 10 }}>
             <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 4 }}>Status</div>
             <span style={{
-              background: isPublished ? 'var(--success-light)' : 'var(--primary-light)',
-              color: isPublished ? 'var(--success)' : 'var(--primary)',
-              border: `1px solid ${isPublished ? '#86EFAC' : '#C3D4F8'}`,
+              background: isPublished ? 'var(--success-light)' : 'var(--warning-light)',
+              color: isPublished ? 'var(--success)' : 'var(--warning)',
+              border: `1px solid ${isPublished ? 'var(--success-border)' : 'var(--warning-border)'}`,
               fontSize: 12, fontWeight: 600,
               padding: '3px 10px', borderRadius: 99,
             }}>
@@ -316,7 +316,7 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
                   style={{
                     background: copied ? 'var(--success-light)' : 'var(--primary-light)',
                     color: copied ? 'var(--success)' : 'var(--primary)',
-                    border: `1px solid ${copied ? '#86EFAC' : '#C3D4F8'}`,
+                    border: `1px solid ${copied ? 'var(--success-border)' : 'var(--primary-border)'}`,
                     borderRadius: 6, padding: '4px 10px',
                     fontSize: 12, fontWeight: 600, cursor: 'pointer',
                     transition: 'all 0.2s',
@@ -327,12 +327,12 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
               )}
             </div>
             <div style={{
-              background: '#0E1B33',
+              background: 'var(--elevated)',
               padding: '16px',
               fontFamily: '"SF Mono", "Fira Code", monospace',
               fontSize: 11,
               lineHeight: 1.7,
-              color: isPublished ? '#7DD3FC' : '#64748B',
+              color: isPublished ? 'var(--ai-accent)' : 'var(--text-subtle)',
               filter: isPublished ? 'none' : 'blur(2px)',
               userSelect: isPublished ? 'text' : 'none',
               position: 'relative',
@@ -344,7 +344,7 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
             {!isPublished && (
               <div style={{
                 padding: '10px 16px',
-                background: '#F8FAFF',
+                background: 'var(--elevated)',
                 borderTop: '1px solid var(--border)',
                 fontSize: 12,
                 color: 'var(--text-muted)',
@@ -385,7 +385,7 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
                   },
                 ].map(stat => (
                   <div key={stat.label} style={{
-                    background: '#F8FAFF', borderRadius: 'var(--radius)',
+                    background: 'var(--elevated)', borderRadius: 'var(--radius)',
                     padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 10,
                   }}>
                     <span style={{ fontSize: 16 }}>{stat.icon}</span>
@@ -404,20 +404,20 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
               {capability.widget.feedbackEnabled && (
                 <div style={{ display: 'flex', gap: 10 }}>
                   <div style={{
-                    flex: 1, background: '#F0FDF4', borderRadius: 'var(--radius)',
-                    padding: '10px', textAlign: 'center', border: '1px solid #86EFAC',
+                    flex: 1, background: 'var(--success-light)', borderRadius: 'var(--radius)',
+                    padding: '10px', textAlign: 'center', border: '1px solid var(--success-border)',
                   }}>
                     <div style={{ fontSize: 16, marginBottom: 2 }}>👍</div>
-                    <div style={{ fontSize: 16, fontWeight: 700, color: '#16A34A' }}>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--success)' }}>
                       {capability.analytics.thumbsUp}
                     </div>
                   </div>
                   <div style={{
-                    flex: 1, background: '#FEF2F2', borderRadius: 'var(--radius)',
-                    padding: '10px', textAlign: 'center', border: '1px solid #FCA5A5',
+                    flex: 1, background: 'var(--danger-light)', borderRadius: 'var(--radius)',
+                    padding: '10px', textAlign: 'center', border: '1px solid var(--danger-border)',
                   }}>
                     <div style={{ fontSize: 16, marginBottom: 2 }}>👎</div>
-                    <div style={{ fontSize: 16, fontWeight: 700, color: '#DC2626' }}>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--danger)' }}>
                       {capability.analytics.thumbsDown}
                     </div>
                   </div>
@@ -452,11 +452,11 @@ export default function Step6Publish({ capability, onUpdate, onPublish }: Props)
           <button
             onClick={handlePublish}
             style={{
-              background: 'linear-gradient(135deg, #1E50C8, #2D5BE3)',
+              background: 'var(--primary)',
               color: 'white', border: 'none',
               borderRadius: 'var(--radius)', padding: '10px 28px',
               fontSize: 14, fontWeight: 700, cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(30, 80, 200, 0.35)',
+              boxShadow: '0 4px 14px var(--primary-border)',
             }}
           >
             🚀 Publish capability
