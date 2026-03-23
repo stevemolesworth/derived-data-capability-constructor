@@ -5,6 +5,7 @@ import { Capability, DILIGENT_PRODUCTS } from '../../types';
 interface Props {
   capability: Capability;
   onUpdate: (updates: Partial<Capability>) => void;
+  onAdvance: () => void;
 }
 
 function generateRefinedPrompt(draft: string, capability: Capability): string {
@@ -58,7 +59,7 @@ const TIPS = [
 
 type RefineState = 'idle' | 'refining' | 'done';
 
-export default function Step3Prompt({ capability, onUpdate }: Props) {
+export default function Step3Prompt({ capability, onUpdate, onAdvance }: Props) {
   const [refineState, setRefineState] = useState<RefineState>(
     capability.refinedPrompt ? 'done' : 'idle'
   );
@@ -258,21 +259,34 @@ For example: 'Show how well we're doing with policy compliance and what we shoul
             {refineState === 'done' && (
               <div style={{ display: 'flex', gap: 10 }}>
                 {capability.promptApproved ? (
-                  <div style={{
-                    flex: 1,
-                    background: 'var(--success-light)',
-                    border: '1px solid var(--success-border)',
-                    borderRadius: 'var(--radius)',
-                    padding: '10px 16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: 'var(--success)',
-                  }}>
-                    <span>✓</span> Prompt approved — ready to test
-                  </div>
+                  <>
+                    <div style={{
+                      flex: 1,
+                      background: 'var(--success-light)',
+                      border: '1px solid var(--success-border)',
+                      borderRadius: 'var(--radius)',
+                      padding: '10px 16px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: 'var(--success)',
+                    }}>
+                      <span>✓</span> Prompt approved
+                    </div>
+                    <button
+                      onClick={onAdvance}
+                      style={{
+                        background: 'var(--primary)', color: 'white', border: 'none',
+                        borderRadius: 'var(--radius)', padding: '10px 18px',
+                        fontSize: 13, fontWeight: 600, cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      Test prompt →
+                    </button>
+                  </>
                 ) : (
                   <>
                     <button

@@ -90,20 +90,6 @@ export default function WidgetPreview({ capability, showTestOutput = false }: Pr
         padding: 16,
         minHeight: 280,
       }}>
-        {/* Page nav mock */}
-        <div style={{ display: 'flex', gap: 16, marginBottom: 14, borderBottom: '1px solid #3d4460', paddingBottom: 10 }}>
-          {['Overview', 'Policies', 'Reports', 'Settings'].map((tab, i) => (
-            <span key={tab} style={{
-              fontSize: 12, fontWeight: i === 0 ? 600 : 400,
-              color: i === 0 ? '#e5252e' : '#8c8e92',
-              borderBottom: i === 0 ? '2px solid #e5252e' : 'none',
-              paddingBottom: 8, cursor: 'pointer',
-            }}>
-              {tab}
-            </span>
-          ))}
-        </div>
-
         {/* Widget positioned in page */}
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           {/* The DDCC widget */}

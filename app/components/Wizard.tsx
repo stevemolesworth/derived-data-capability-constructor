@@ -76,7 +76,7 @@ export default function Wizard({ capability, currentStep, onUpdate, onStepChange
           {STEPS.map((step) => {
             const isActive = step.id === currentStep;
             const isComplete = step.id < currentStep || (step.id === 6 && isPublished);
-            const isClickable = step.id <= currentStep || isComplete;
+            const isClickable = step.id <= currentStep || isComplete || (step.id === currentStep + 1 && canGoNext);
             return (
               <button
                 key={step.id}
@@ -116,7 +116,7 @@ export default function Wizard({ capability, currentStep, onUpdate, onStepChange
       <div style={{ flex: 1, padding: '32px', maxWidth: 1100, margin: '0 auto', width: '100%' }}>
         {currentStep === 1 && <Step1Basics capability={capability} onUpdate={onUpdate} />}
         {currentStep === 2 && <Step2DataSources capability={capability} onUpdate={onUpdate} />}
-        {currentStep === 3 && <Step3Prompt capability={capability} onUpdate={onUpdate} />}
+        {currentStep === 3 && <Step3Prompt capability={capability} onUpdate={onUpdate} onAdvance={() => onStepChange(4)} />}
         {currentStep === 4 && <Step4TestRun capability={capability} onUpdate={onUpdate} />}
         {currentStep === 5 && <Step5WidgetConfig capability={capability} onUpdate={onUpdate} />}
         {currentStep === 6 && <Step6Publish capability={capability} onUpdate={onUpdate} onPublish={onPublish} />}
